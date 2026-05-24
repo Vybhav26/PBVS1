@@ -1,0 +1,70 @@
+{
+  "name": "prebase",
+  "displayName": "PreBase",
+  "description": "Codebase intelligence — live dependency graph + AI assistant",
+  "version": "0.2.0",
+  "publisher": "prebase",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prebase.openGraph",
+        "title": "PreBase: Open Dependency Graph"
+      },
+      {
+        "command": "prebase.refreshGraph",
+        "title": "PreBase: Refresh Graph"
+      }
+    ],
+    "configuration": {
+      "title": "PreBase",
+      "properties": {
+        "prebase.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Anthropic API key for the AI assistant"
+        },
+        "prebase.includePatterns": {
+          "type": "array",
+          "default": ["**/*"],
+          "description": "Glob patterns for files to index (all text files by default)"
+        },
+        "prebase.excludePatterns": {
+          "type": "array",
+          "default": ["**/node_modules/**", "**/dist/**", "**/out/**", "**/.git/**", "**/media/**"],
+          "description": "Glob patterns to exclude from indexing"
+        },
+        "prebase.maxFiles": {
+          "type": "number",
+          "default": 500,
+          "description": "Max files to index (performance guard)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "compile": "tsc --noEmit",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "ts-morph": "^21.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "cytoscape": "^3.29.0",
+    "cytoscape-cose-bilkent": "^4.1.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}
